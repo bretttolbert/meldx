@@ -1,0 +1,17 @@
+{
+    "cSpell.words": [
+        "envrc",
+        "gsettings",
+        "gvariant",
+        "meldx",
+        "meldxrc",
+        "pycache",
+        "pypi",
+        "pytest",
+        "setuptools",
+        "Tolbert",
+        "venv",
+        "xclude"
+    ],
+    "python-envs.defaultEnvManager": "ms-python.python:venv"
+}
