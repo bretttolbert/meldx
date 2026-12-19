@@ -28,11 +28,19 @@ meldx -x .venv -x dist -- ./project-a ./project-b
 
 Pass each exclusion with `-x` or `--xclude`. Arguments after `--` are passed to Meld. With no exclusions, the command launches Meld directly.
 
-Export `MELDX_DEFAULT_XCLUDE` to set colon-separated default exclusion patterns:
+The environment variable `MELDX_DEFAULT_XCLUDE` may optionally be used to set colon-separated default exclusion patterns:
 
 ```bash
 export MELDX_DEFAULT_XCLUDE=".git:dist:.jekyll-cache:_site"
 ```
+
+An alias may optionally be used to make regular `meld` commands use the wrapper:
+
+```bash
+alias meld="meldx --"
+```
+
+Add alias and/or `MELDX_DEFAULT_XCLUDE` to your `~/.bashrc` file to make it permanent (close and re-open your shell to reload `~/.bashrc`).
 
 If `.meldxrc` exists in the current directory, `meldx` can source it with Bash
 after it has been approved. It can set `MELDX_DEFAULT_XCLUDE` using the same format:
