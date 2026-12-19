@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "meldx"
-version = "0.1.0"
+version = "0.1.1"
 authors = [{ name = "Brett Tolbert", email = "bretttolbert@gmail.com" }]
 description = "Launch Meld with temporary directory and file exclusions"
 readme = "README.md"
