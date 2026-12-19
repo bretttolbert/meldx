@@ -28,21 +28,34 @@ meldx -x .venv -x dist -- ./project-a ./project-b
 
 Pass each exclusion with `-x` or `--xclude`. Arguments after `--` are passed to Meld. With no exclusions, the command launches Meld directly.
 
-If `.meldxrc` exists in the current directory, `meldx` sources it with Bash.
-Set `MELDX_DEFAULT_XCLUDE` to an array of default exclusion patterns:
+Export `MELDX_DEFAULT_XCLUDE` to set colon-separated default exclusion patterns:
 
 ```bash
-MELDX_DEFAULT_XCLUDE=(".git" "dist" ".jekyll-cache" "_site")
+export MELDX_DEFAULT_XCLUDE=".git:dist:.jekyll-cache:_site"
 ```
 
+If `.meldxrc` exists in the current directory, `meldx` can source it with Bash
+after it has been approved. It can set `MELDX_DEFAULT_XCLUDE` using the same format:
+
+```console
+$ cat .meldxrc
+export MELDX_DEFAULT_XCLUDE=".git:dist:.jekyll-cache:_site"
+```
+
+Review the file and run `meldx allow` in its directory to approve it. An
+unapproved or changed file blocks the launch until it is approved. Approvals
+are specific to the file's location and contents and are stored in
+`~/.local/share/meldx/allow/`, or `$XDG_DATA_HOME/meldx/allow/` when set.
+
+The value in `.meldxrc` overrides the exported default, even when empty.
 Defaults are combined with command-line exclusions, and duplicate patterns are
-applied once. Bash arrays cannot be exported as environment variables, so set
-this array in `.meldxrc`; inherited `MELDX_DEFAULT_XCLUDE` strings are ignored.
+applied once. Empty entries are ignored; spaces within patterns are preserved.
 Other assignments in `.meldxrc` are exported to Meld and override inherited
 environment variables.
 
-The file is executed as shell code, so only use trusted `.meldxrc` files. A
-failure while sourcing it stops the launch.
+The file is executed as shell code, so only approve trusted `.meldxrc` files.
+Approval does not cover commands or other files referenced by it. A failure while
+sourcing it stops the launch.
 
 Use `meldx --help` to see the available options.
 
